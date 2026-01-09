@@ -1,0 +1,202 @@
+/* ===============================
+   GLOBAL RESET
+================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+               Roboto, Inter, Helvetica, Arial, sans-serif;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+/* ===============================
+   SEARCH SECTION (CENTERED)
+================================ */
+.search-section {
+  min-height: 70vh;                 /* center vertically on desktop */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* Outer container */
+.search-box {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Wrapper */
+.search-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+}
+
+/* ===============================
+   SEARCH INPUT
+================================ */
+#searchInput {
+  width: 100%;
+  padding: 18px 140px 18px 22px;
+  font-size: 1rem;
+  border-radius: 999px;
+  border: 1.5px solid #e5e7eb;
+  background: #ffffff;
+  outline: none;
+
+  box-shadow:
+    0 10px 30px rgba(15, 23, 42, 0.08);
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+#searchInput::placeholder {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+#searchInput:focus {
+  border-color: #22c55e;
+  box-shadow:
+    0 0 0 4px rgba(34, 197, 94, 0.2),
+    0 16px 40px rgba(15, 23, 42, 0.12);
+}
+
+/* ===============================
+   SEARCH BUTTON
+================================ */
+.search-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 44px;
+  padding: 0 28px;
+
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+
+  color: #ffffff;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+
+  box-shadow:
+    0 10px 24px rgba(34, 197, 94, 0.35);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.search-btn:hover {
+  transform: translateY(-50%) scale(1.04);
+  box-shadow:
+    0 14px 32px rgba(34, 197, 94, 0.45);
+}
+
+.search-btn:active {
+  transform: translateY(-50%) scale(0.98);
+  opacity: 0.9;
+}
+
+/* ===============================
+   SEARCH RESULTS DROPDOWN
+================================ */
+#searchResults {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0;
+  width: 100%;
+
+  background: #ffffff;
+  border-radius: 18px;
+
+  box-shadow:
+    0 24px 60px rgba(15, 23, 42, 0.18);
+
+  overflow: hidden;
+  display: none;
+  z-index: 1000;
+}
+
+/* ===============================
+   SINGLE RESULT ITEM
+================================ */
+.search-item {
+  padding: 16px 20px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  transition: background 0.2s ease;
+}
+
+.search-item:hover {
+  background: #f0fdf4;
+}
+
+/* Title */
+.search-item h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #020617;
+}
+
+/* Category badge */
+.search-item span {
+  width: fit-content;
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  padding: 4px 12px;
+  border-radius: 999px;
+
+  color: #16a34a;
+  background: #dcfce7;
+}
+
+/* Divider */
+.search-item + .search-item {
+  border-top: 1px solid #e5e7eb;
+}
+
+/* ===============================
+   MOBILE OPTIMIZATION
+================================ */
+@media (max-width: 640px) {
+  .search-section {
+    min-height: auto;
+    padding: 32px 16px;
+  }
+
+  #searchInput {
+    padding: 20px 120px 20px 20px;
+    font-size: 1.05rem;
+  }
+
+  .search-btn {
+    height: 46px;
+    padding: 0 22px;
+  }
+
+  #searchResults {
+    border-radius: 20px;
+  }
+}
